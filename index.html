@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Constructor Geométrico</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="app" data-od-id="constructor-geometrico">
+        <header class="topbar" data-od-id="barra-superior">
+            <div class="brand"><i class="mark"></i>Constructor Geométrico</div>
+            <div class="top-meta">CONSTRUCTOR DE GEOMETRÍA · v1.0</div><button class="theme-toggle" id="theme-toggle"
+                type="button" data-od-id="boton-modo-oscuro" aria-pressed="false"><svg viewBox="0 0 24 24"
+                    aria-hidden="true">
+                    <path d="M20.7 14.2A8.5 8.5 0 0 1 9.8 3.3 8.5 8.5 0 1 0 20.7 14.2Z"></path>
+                </svg><span>Modo oscuro</span></button>
+        </header>
+        <section class="workspace">
+            <aside class="panel" data-od-id="panel-parametros">
+                <h1>Configura tu figura</h1>
+                <p class="lede">Introduce el número de lados y sus longitudes. La vista se actualiza al instante con una
+                    representación proporcional.</p>
+                <div class="fields">
+                    <div><label class="field-label" for="sides">Cantidad de lados</label>
+                        <div class="number-control" data-od-id="control-cantidad-lados"><button id="minus"
+                                aria-label="Reducir lados">−</button><input id="sides" type="number" min="3" max="12"
+                                value="6"><button id="plus" aria-label="Añadir lado">+</button></div>
+                    </div>
+                    <div><label class="field-label" for="unit">Unidad de medida</label>
+                        <div class="number-control"><input id="unit" aria-label="Unidad de medida" value="cm"><span
+                                class="unit">UNIDAD</span></div>
+                    </div>
+                </div>
+                <div class="divider"></div>
+                <div class="side-head">
+                    <h2>Longitud por lado</h2><span class="side-tag" id="side-count">6 lados</span>
+                </div>
+                <div class="side-inputs" id="side-inputs" data-od-id="lista-longitudes"></div><button
+                    class="reset-button" id="reset-figure" type="button" data-od-id="boton-restablecer">RESTABLECER
+                    EJEMPLO</button>
+                <p class="notice" id="notice">Los ángulos se muestran para una construcción convexa regularizada. Las
+                    longitudes definen la escala de cada tramo.</p>
+            </aside>
+            <section class="canvas-panel" data-od-id="resultado-figura">
+                <header class="canvas-head">
+                    <div>
+                        <h2 id="shape-title">Hexágono · vista interior</h2>
+                    </div><span class="status" id="status">GEOMETRÍA VÁLIDA</span>
+                </header>
+                <div class="drawing bg-grid" data-od-id="lienzo-geometrico">
+                    <div class="canvas-tools" data-od-id="opciones-visualizacion"><label
+                            for="view-style">Vista</label><select class="background-select" id="view-style"
+                            aria-label="Tipo de vista">
+                            <option value="interior">Interior</option>
+                            <option value="exterior">Exterior</option>
+                        </select><label for="background-style">Fondo</label><select class="background-select"
+                            id="background-style" aria-label="Estilo de fondo">
+                            <option value="grid">Cuadrícula</option>
+                            <option value="dots">Punteado</option>
+                            <option value="vertical">Línea vertical</option>
+                            <option value="horizontal">Línea horizontal</option>
+                            <option value="none">Ninguno</option>
+                        </select></div>
+                    <div class="zoom-tools" data-od-id="controles-zoom"><button id="zoom-out" type="button"
+                            aria-label="Alejar polígono">−</button><button id="zoom-in" type="button"
+                            aria-label="Acercar polígono">+</button><button id="download-image" type="button"
+                            data-od-id="boton-descargar-imagen" aria-label="Descargar imagen del polígono">⇩</button>
+                    </div><svg id="svg" viewBox="0 0 760 500" role="img"
+                        aria-label="Figura geométrica con lados y ángulos interiores"></svg>
+                </div>
+                <dl class="angle-list" id="angle-list" data-od-id="lista-angulos"></dl>
+                <footer class="footer-info">
+                    <div class="summary"><span>PERÍMETRO</span><b id="perimeter">25.45 u</b></div>
+                    <div class="summary"><span>SUMA DE ÁNGULOS INTERIORES</span><b id="angle-sum">720.00°</b></div>
+                </footer>
+            </section>
+        </section>
+    </main>
+    <div class="modal-backdrop" id="info-modal" data-od-id="modal-informacion" role="presentation">
+        <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <div class="modal-top">
+                <div>
+                    <h2 id="modal-title">Constructor de polígonos a medida</h2>
+                </div><button class="modal-close" id="modal-close" type="button"
+                    aria-label="Cerrar información">×</button>
+            </div>
+            <p>Define un polígono convexo introduciendo el número de lados y la longitud de cada uno. La herramienta
+                genera una representación cíclica proporcional para estudiar su forma con claridad.</p>
+            <div class="modal-grid">
+                <div class="modal-item"><b>1. Define</b><span>Selecciona entre 3 y 12 lados, escribe las medidas en
+                        centímetros o utiliza la unidad que necesites.</span></div>
+                <div class="modal-item"><b>2. Examina</b><span>Consulta el perímetro, los vértices y cada ángulo.
+                        Alterna entre la vista interior y exterior según el análisis que necesites.</span></div>
+                <div class="modal-item"><b>3. Ajusta</b><span>Cambia el fondo del lienzo, usa el zoom y activa el modo
+                        oscuro para adaptar la visualización a tu trabajo.</span></div>
+            </div>
+            <p>Las medidas deben poder cerrar la figura: ningún lado puede ser igual o mayor que la suma de los demás.
+            </p>
+        </section>
+    </div>
+    <script src="script.js"></script>
+
+</body>
+
+</html>
